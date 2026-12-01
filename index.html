@@ -643,6 +643,32 @@ img[loading=lazy]{background:#e7eaef}
 
   // Lead form -> WhatsApp
   var f = document.getElementById('leadForm');
+  // Lead backup to Google Sheet: saves as soon as a valid phone number is typed
+  // (status "Incomplete"), then updates the same row when the form is sent ("Completed").
+  var lid = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  var lastSent = '', submitted = false, pt = null;
+  function phoneOk(){ return (f.phone.value || '').replace(/\D/g, '').length >= 10; }
+  function sendLead(stage){
+    try {
+      if (!J.sheetUrl) return;
+      var q = new URLSearchParams(new FormData(f));
+      q.append('stage', stage); q.append('lid', lid);
+      q.append('page', location.href.split('?')[0]);
+      q.append('gclid', (location.search.match(/[?&]gclid=([^&]+)/) || [,''])[1]);
+      navigator.sendBeacon ? navigator.sendBeacon(J.sheetUrl, q) : fetch(J.sheetUrl, {method:'POST', body:q, mode:'no-cors', keepalive:true});
+    } catch(err) {}
+  }
+  function partial(){
+    if (submitted || !phoneOk()) return;
+    var key = new URLSearchParams(new FormData(f)).toString();
+    if (key === lastSent) return;
+    lastSent = key; sendLead('Incomplete');
+  }
+  f.phone.addEventListener('input', function(){ clearTimeout(pt); pt = setTimeout(partial, 2000); });
+  f.addEventListener('focusout', function(){ setTimeout(partial, 50); });
+  f.addEventListener('change', partial);
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') partial(); });
+  window.addEventListener('pagehide', partial);
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var bad = null;
@@ -657,14 +683,7 @@ img[loading=lazy]{background:#e7eaef}
       'Name: ' + d.name + '\nPhone: ' + d.phone + '\nLand size: ' + d.size +
       '\nLand type: ' + d.type + '\nLocation: ' + d.loc + '\nRequest: ' + d.want;
     conv('form');
-    // Backup: save the enquiry to the Google Sheet even if WhatsApp is never sent
-    try {
-      if (J.sheetUrl) {
-        var q = new URLSearchParams(d); q.append('page', location.href.split('?')[0]);
-        q.append('gclid', (location.search.match(/[?&]gclid=([^&]+)/) || [,''])[1]);
-        navigator.sendBeacon ? navigator.sendBeacon(J.sheetUrl, q) : fetch(J.sheetUrl, {method:'POST', body:q, mode:'no-cors', keepalive:true});
-      }
-    } catch(err) {}
+    submitted = true; sendLead('Completed');
     var url = waUrl(msg);
     setTimeout(function(){ try { window.top.location.href = url; } catch(err) { window.location.href = url; } }, 250);
     f.innerHTML = '<h3>Thank you, ' + d.name.replace(/[<>&"]/g,'') + '!</h3><p style="color:var(--muted)">Opening WhatsApp with your details. Please press <b>Send</b> so we receive them. If WhatsApp does not open, <a href="'+url+'"><b>tap here</b></a> or call us on <a href="tel:+919964126126"><b>99641 26126</b></a>.</p>';
