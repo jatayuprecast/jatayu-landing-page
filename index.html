@@ -287,6 +287,18 @@ img[loading=lazy]{background:#e7eaef}
 }
 @media (max-width:420px){.steps{grid-template-columns:1fr}.who{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.hero video{display:none}}
+
+/* 1-acre check before call / WhatsApp */
+.qs{position:fixed;inset:0;z-index:120;background:rgba(6,12,30,.62);display:grid;place-items:end center}
+.qs[hidden],.qs [hidden]{display:none!important}
+.qs-card{position:relative;background:#fff;color:var(--ink);width:min(520px,100%);border-radius:18px 18px 0 0;padding:26px 22px 28px;display:grid;gap:12px;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media (min-width:700px){.qs{place-items:center}.qs-card{border-radius:18px}}
+.qs-card h3{font-size:22px;color:var(--navy-2);line-height:1.25;padding-right:28px}
+.qs-card p{color:var(--muted);font-size:16px}
+.qs-card .btn{width:100%;white-space:normal;text-align:center}
+.qs-no{background:none;border:0;color:var(--navy);font:inherit;font-size:15px;font-weight:600;text-decoration:underline;cursor:pointer;padding:6px}
+.qs-msg{background:#fff4d6;border-radius:10px;padding:12px 14px;color:#3b2a00;font-size:15px}
+.qs-x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:30px;line-height:1;color:var(--muted);cursor:pointer}
 </style>
 </head>
 <body>
@@ -326,7 +338,7 @@ img[loading=lazy]{background:#e7eaef}
     <p class="lead">Don't decide from photos. Visit our factory in Bengaluru, see the slabs and columns in stock, and talk to the team that will build your wall. We supply and install across Karnataka.</p>
     <div class="ctas">
       <a class="btn btn-primary" href="#visit-form"><svg><use href="#i-pin"/></svg>Book a Factory Visit</a>
-      <a class="btn btn-wa" href="#" data-wa="Hi Jatayu Precast, I would like to visit your factory to see the compound wall." data-track="whatsapp"><svg><use href="#i-wa"/></svg>WhatsApp Us</a>
+      <a class="btn btn-wa" href="#" data-wa="Hi Jatayu Precast, I need a compound wall for my land.&#10;Land size: ___ acres&#10;Location: ___" data-track="whatsapp"><svg><use href="#i-wa"/></svg>WhatsApp Us</a>
       <a class="btn btn-ghost" href="tel:+919964126126" data-track="call"><svg><use href="#i-phone"/></svg>Call 99641 26126</a>
     </div>
     <div class="facts">
@@ -439,6 +451,25 @@ img[loading=lazy]{background:#e7eaef}
       </tbody>
     </table>
     </div>
+
+    <div class="sec-head" id="vs-fencing" style="margin:56px 0 28px">
+      <div class="kicker">For farm land</div>
+      <h2>Jatayu precast wall vs. wire fencing</h2>
+      <p>Most farm land owners first think of chain-link or barbed wire. Here is how a precast wall compares.</p>
+    </div>
+    <div style="overflow-x:auto">
+    <table class="compare">
+      <thead><tr><th></th><th>Jatayu precast RCC wall</th><th>Chain-link or barbed-wire fencing</th></tr></thead>
+      <tbody>
+        <tr><td>Security</td><td>Solid RCC panels, 2440 mm (8 ft) high</td><td>Wire can be cut or climbed</td></tr>
+        <tr><td>Privacy</td><td>Nobody can see into your land</td><td>Fully see-through</td></tr>
+        <tr><td>Boundary</td><td>Columns cast with their own footing hold the line for good</td><td>Poles can be shifted, so encroachment is easier</td></tr>
+        <tr><td>Animals</td><td>Keeps cattle and stray animals out</td><td>Gaps at the bottom and between wires</td></tr>
+        <tr><td>Upkeep</td><td>Concrete does not rust</td><td>Wire and poles rust and sag over time</td></tr>
+        <tr><td>Investment</td><td>A one-time, permanent boundary. Ask for a free quote.</td><td>Cheaper at the start, then repairs and replacement</td></tr>
+      </tbody>
+    </table>
+    </div>
   </div>
 </section>
 
@@ -538,7 +569,7 @@ img[loading=lazy]{background:#e7eaef}
       </div>
       <div class="direct">
         <a href="tel:+919964126126" data-track="call"><svg width="26" height="26"><use href="#i-phone"/></svg><div><small>Call us · Mon–Sat 8am–7pm</small><b>+91 99641 26126</b></div></a>
-        <a href="#" data-wa="Hi Jatayu Precast, I need a compound wall for my land. Please share details." data-track="whatsapp"><svg width="26" height="26" style="color:#4ade80"><use href="#i-wa"/></svg><div><small>WhatsApp</small><b>+91 99641 26126</b></div></a>
+        <a href="#" data-wa="Hi Jatayu Precast, I need a compound wall for my land.&#10;Land size: ___ acres&#10;Location: ___" data-track="whatsapp"><svg width="26" height="26" style="color:#4ade80"><use href="#i-wa"/></svg><div><small>WhatsApp</small><b>+91 99641 26126</b></div></a>
       </div>
     </div>
     <form id="leadForm" novalidate>
@@ -547,7 +578,7 @@ img[loading=lazy]{background:#e7eaef}
       <label>Phone / WhatsApp number<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" pattern="[0-9+ ]{10,14}"></label>
       <div class="row2">
         <label>Land size<select name="size" required>
-          <option value="">Select</option><option>1 – 2 acres</option><option>2 – 5 acres</option><option>5 – 10 acres</option><option>10 – 25 acres</option><option>25+ acres</option>
+          <option value="">Select</option><option>1 – 2 acres</option><option>2 – 5 acres</option><option>5 – 10 acres</option><option>10 – 25 acres</option><option>25+ acres</option><option value="small">Less than 1 acre (house plot or small site)</option>
         </select></label>
         <label>Type of land<select name="type" required>
           <option value="">Select</option><option>Farmland</option><option>Factory / industrial</option><option>Layout / land development</option><option>Apartment / builder project</option><option>Temple / trust</option><option>Government project</option><option>Other</option>
@@ -574,7 +605,7 @@ img[loading=lazy]{background:#e7eaef}
       </div>
       <div class="ctas">
         <a class="btn btn-primary" href="tel:+919964126126" data-track="call"><svg><use href="#i-phone"/></svg>ಕರೆ ಮಾಡಿ</a>
-        <a class="btn btn-wa" href="#" data-wa="ನಮಸ್ಕಾರ, ನಾನು ನಿಮ್ಮ ಕಾರ್ಖಾನೆಗೆ ಭೇಟಿ ನೀಡಿ ಕಾಂಪೌಂಡ್ ಗೋಡೆ ನೋಡಲು ಬಯಸುತ್ತೇನೆ." data-track="whatsapp"><svg><use href="#i-wa"/></svg>ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ</a>
+        <a class="btn btn-wa" href="#" data-wa="ನಮಸ್ಕಾರ, ನನ್ನ ಜಮೀನಿಗೆ ಕಾಂಪೌಂಡ್ ಗೋಡೆ ಬೇಕು.&#10;ಜಮೀನಿನ ಅಳತೆ: ___ ಎಕರೆ&#10;ಸ್ಥಳ: ___" data-track="whatsapp"><svg><use href="#i-wa"/></svg>ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ</a>
       </div>
     </div>
   </div>
@@ -611,11 +642,22 @@ img[loading=lazy]{background:#e7eaef}
   </div>
 </footer>
 
-<a class="wa-float" href="#" data-wa="Hi Jatayu Precast, I would like to know more about your compound wall." data-track="whatsapp" aria-label="Chat on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<a class="wa-float" href="#" data-wa="Hi Jatayu Precast, I need a compound wall for my land.&#10;Land size: ___ acres&#10;Location: ___" data-track="whatsapp" aria-label="Chat on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<div class="qs" id="qs" hidden role="dialog" aria-modal="true" aria-labelledby="qs-h">
+  <div class="qs-card">
+    <button class="qs-x" id="qs-x" type="button" aria-label="Close">×</button>
+    <h3 id="qs-h">Is your land 1 acre or more?</h3>
+    <p>We supply and install compound walls only for land of 1 acre (about 800 running feet) and above. <span class="kn">1 ಎಕರೆ ಮತ್ತು ಅದಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಜಮೀನಿಗೆ ಮಾತ್ರ.</span></p>
+    <a class="btn btn-primary" id="qs-yes" href="#">Yes, 1 acre or more</a>
+    <button class="qs-no" id="qs-no" type="button">No, it's a house plot or a smaller site</button>
+    <div class="qs-msg" id="qs-msg" hidden>Sorry, we don't take house plots or small sites. We only supply and install for land of 1 acre and above. Thank you for thinking of Jatayu Precast.</div>
+  </div>
+</div>
 
 <nav class="mbar" aria-label="Quick contact">
   <a class="c" href="tel:+919964126126" data-track="call"><svg><use href="#i-phone"/></svg>Call</a>
-  <a class="w" href="#" data-wa="Hi Jatayu Precast, I would like to visit your factory to see the compound wall." data-track="whatsapp"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="w" href="#" data-wa="Hi Jatayu Precast, I need a compound wall for my land.&#10;Land size: ___ acres&#10;Location: ___" data-track="whatsapp"><svg><use href="#i-wa"/></svg>WhatsApp</a>
   <a class="v" href="#visit-form"><svg><use href="#i-pin"/></svg>Book Factory Visit</a>
 </nav>
 
@@ -636,11 +678,60 @@ img[loading=lazy]{background:#e7eaef}
     a.setAttribute('href', waUrl(a.getAttribute('data-wa')));
     a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
   });
+  // Headline that matches the ad: ?seg=farm | fencing | factory | layout
+  var seg = (location.search.match(/[?&]seg=([a-z]+)/) || [,''])[1];
+  var SEG = {
+    farm: {eb:'For farm land of 1 acre & above', h1:'Precast compound wall for your farm land', lead:'A permanent RCC wall instead of wire fencing, made in our own factory in Bengaluru. Visit the factory, see the slabs in stock and get a free quotation. We supply and install across Karnataka.', type:'Farmland'},
+    fencing: {eb:'For land of 1 acre & above', h1:'Replace wire fencing with a permanent RCC wall', lead:'Wire can be cut and poles can be moved. A precast RCC wall holds your boundary for good. Visit our factory in Bengaluru and get a free quotation for your land.', type:'Farmland'},
+    factory: {eb:'For factories, warehouses & industrial land', h1:'Precast compound wall for factories and warehouses', lead:'A strong RCC boundary for industrial sites, installed by our own crane team. Visit our factory in Bengaluru, see the wall in stock and get a free quotation.', type:'Factory / industrial'},
+    layout: {eb:'For layouts & land developments', h1:'Precast compound wall for layouts and land developments', lead:'Fast RCC boundary walls for plotted layouts and farmland projects, up to 2–3 acres from stock. Visit our factory in Bengaluru and get a free quotation.', type:'Layout / land development'}
+  };
+  if (SEG[seg]) {
+    var S = SEG[seg];
+    document.querySelector('.hero .eyebrow').textContent = S.eb;
+    document.querySelector('.hero h1').textContent = S.h1;
+    document.querySelector('.hero p.lead').textContent = S.lead;
+    var tsel = document.querySelector('#leadForm select[name="type"]');
+    for (var ti = 0; ti < tsel.options.length; ti++) { if (tsel.options[ti].text === S.type) tsel.selectedIndex = ti; }
+  }
+
+  // 1-acre check before a call or WhatsApp chat starts. A conversion is counted
+  // only when the visitor says the land is 1 acre or more.
+  var qs = document.getElementById('qs'), qsYes = document.getElementById('qs-yes'),
+      qsNo = document.getElementById('qs-no'), qsMsg = document.getElementById('qs-msg'),
+      qsKind = '', qualified = false;
+  try { qualified = sessionStorage.getItem('jatayu_1acre') === 'yes'; } catch(err) {}
+  function openQs(kind, href){
+    qsKind = kind; qsMsg.hidden = true; qsNo.hidden = false; qsYes.hidden = false;
+    qsYes.setAttribute('href', href);
+    if (kind === 'whatsapp') { qsYes.setAttribute('target', '_blank'); qsYes.setAttribute('rel', 'noopener'); }
+    else { qsYes.removeAttribute('target'); qsYes.removeAttribute('rel'); }
+    qsYes.textContent = kind === 'call' ? 'Yes, 1 acre or more – call now' : 'Yes, 1 acre or more – open WhatsApp';
+    qs.hidden = false;
+    if (window.gtag) gtag('event', 'acre_check_open', {method: kind});
+  }
+  function closeQs(){ qs.hidden = true; }
+  qsYes.addEventListener('click', function(){
+    qualified = true;
+    try { sessionStorage.setItem('jatayu_1acre', 'yes'); } catch(err) {}
+    conv(qsKind); closeQs();
+  });
+  qsNo.addEventListener('click', function(){
+    qsMsg.hidden = false; qsYes.hidden = true; qsNo.hidden = true;
+    if (window.gtag) gtag('event', 'small_plot', {method: qsKind});
+  });
+  document.getElementById('qs-x').addEventListener('click', closeQs);
+  qs.addEventListener('click', function(e){ if (e.target === qs) closeQs(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !qs.hidden) closeQs(); });
+
   // Click tracking
   document.addEventListener('click', function(e){
     var a = e.target.closest('[data-track]'); if(!a) return;
     var k = a.getAttribute('data-track');
-    if (k === 'call' || k === 'whatsapp') conv(k);
+    if (k === 'call' || k === 'whatsapp') {
+      if (qualified) { conv(k); return; }
+      e.preventDefault(); openQs(k, a.getAttribute('href'));
+    }
     else if (window.gtag) gtag('event', 'click_' + k);
   });
 
@@ -658,6 +749,7 @@ img[loading=lazy]{background:#e7eaef}
       q.append('stage', stage); q.append('lid', lid);
       q.append('page', location.href.split('?')[0]);
       q.append('gclid', (location.search.match(/[?&]gclid=([^&]+)/) || [,''])[1]);
+      q.append('seg', seg);
       navigator.sendBeacon ? navigator.sendBeacon(J.sheetUrl, q) : fetch(J.sheetUrl, {method:'POST', body:q, mode:'no-cors', keepalive:true});
     } catch(err) {}
   }
@@ -682,6 +774,12 @@ img[loading=lazy]{background:#e7eaef}
     });
     if (bad){ bad.focus(); return; }
     var d = Object.fromEntries(new FormData(f).entries());
+    if (d.size === 'small') {
+      submitted = true; sendLead('Small plot');
+      if (window.gtag) gtag('event', 'small_plot', {method: 'form'});
+      f.innerHTML = '<h3>Thank you, ' + d.name.replace(/[<>&"]/g,'') + '.</h3><p style="color:var(--muted)">We only supply and install compound walls for land of <b>1 acre (about 800 running feet) and above</b>, so we can\'t take up a house plot or a small site. Sorry about that.</p>';
+      return;
+    }
     var msg = 'Factory visit / quotation request\n' +
       'Name: ' + d.name + '\nPhone: ' + d.phone + '\nLand size: ' + d.size +
       '\nLand type: ' + d.type + '\nLocation: ' + d.loc + '\nRequest: ' + d.want;
