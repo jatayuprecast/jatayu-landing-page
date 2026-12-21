@@ -8,7 +8,7 @@
 <meta property="og:title" content="Jatayu Precast – Precast RCC Compound Walls">
 <meta property="og:description" content="See it at our factory before you buy. Supply + installation for 1 acre and above.">
 <meta property="og:image" content="https://jatayu.co.in/wall-stone-road.webp">
-<link rel="preload" as="image" href="hero-mysuru-poster.webp">
+<link rel="preload" as="image" href="hero-wall-poster.webp">
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,6 +334,46 @@ img[loading=lazy]{background:#e7eaef}
 .proof-feature small{color:var(--muted);font-size:14px}
 .finish video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
 @media (max-width:900px){.hero:after{background:linear-gradient(180deg,rgba(8,16,40,.12) 0%,rgba(8,16,40,.38) 34%,rgba(8,16,40,.86) 72%,rgba(8,16,40,.95) 100%)}.proof-feature{grid-template-columns:1fr}.proof-feature .pb{padding:20px}}
+
+/* v5: video-first opening screen, short copy, recent projects */
+.kicker{display:none}
+.eyebrow{text-transform:none;letter-spacing:0;font-size:14px;padding:6px 12px;margin-bottom:14px}
+.hero{min-height:min(80vh,720px)}
+.hero:after{background:linear-gradient(90deg,rgba(8,16,40,.74) 0%,rgba(8,16,40,.5) 32%,rgba(8,16,40,.12) 58%,rgba(8,16,40,0) 100%),linear-gradient(180deg,rgba(8,16,40,0) 58%,rgba(8,16,40,.55) 100%)}
+.hero .wrap{padding:96px 0 44px}
+.hero h1{max-width:15ch}
+.hero p.lead{max-width:44ch;margin:14px 0 24px}
+.brochure-link{font-size:15px;margin-top:16px}
+.facts{margin-top:26px;padding-top:18px;gap:10px 30px}
+.facts b{font-size:17px}
+.projects{padding:44px 0 52px;background:#fff}
+.projects h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:18px}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.proj{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:#1b2a52}
+.proj video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proj figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 14px;background:linear-gradient(transparent,rgba(5,12,32,.82));color:#fff}
+.proj figcaption b{display:block;font-size:19px;line-height:1.2}
+.proj figcaption span{font-size:15px;color:#d5ddf0}
+.compare-one[hidden]{display:none}
+@media (max-width:900px){
+  .hero{display:block;min-height:0}
+  .hero video{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+  .hero .poster{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:16/10}
+  .hero:after{display:none}
+  .hero .wrap{padding:20px 0 28px}
+  .hero h1{font-size:32px;max-width:none}
+  .hero p.lead{font-size:16px;margin:8px 0 18px}
+  .hero .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero .ctas .btn{padding:13px 8px;font-size:15px}
+  .hero .ctas .btn svg{display:none}
+  .hero .ctas .btn-ghost{display:none}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:13px;margin-top:20px;padding-top:16px}
+  .facts b{font-size:16px}
+  .projects{padding:28px 0 34px}
+  .proj-grid{grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.hero .poster{position:relative;display:block}}
+@media (max-width:900px){.wa-float{display:none}}
 </style>
 </head>
 <body>
@@ -359,63 +399,40 @@ img[loading=lazy]{background:#e7eaef}
 
 <main id="top">
 
-<div class="min-order" style="background:#fff4d6;color:#3b2a00;border-bottom:1px solid #f0d58a;text-align:center;padding:10px 16px;font-size:15px;line-height:1.4"><b>Minimum order: 1 acre (about 800 running feet).</b> We don't do house plots or small residential sites.</div>
+<div class="min-order" style="background:#fff4d6;color:#3b2a00;border-bottom:1px solid #f0d58a;text-align:center;padding:10px 16px;font-size:15px;line-height:1.4"><b>Minimum order 1 acre (about 800 running feet).</b> No house plots or small sites.</div>
 
 <!-- HERO -->
 <section class="hero" style="padding:0">
-  <img decoding="async" class="poster" src="hero-mysuru-poster.webp" alt="">
-  <video autoplay muted loop playsinline preload="auto" poster="hero-mysuru-poster.webp">
-    <source src="hero-mysuru.mp4" type="video/mp4">
+  <img decoding="async" class="poster" src="hero-wall-poster.webp" alt="">
+  <video autoplay muted loop playsinline preload="auto" poster="hero-wall-poster.webp" aria-label="Drone video of a long Jatayu precast compound wall along a road">
+    <source src="hero-wall.mp4" type="video/mp4">
   </video>
-  <div class="hero-proof"><i></i>Our wall, built for a temple trust in Mysuru</div>
   <div class="wrap">
     <span class="eyebrow">For land of 1 acre &amp; above</span>
-    <h1>Precast RCC compound walls, made in our own factory</h1>
-    <p class="lead">Don't decide from photos. Visit our factory in Bengaluru, see the slabs and columns in stock, and talk to the team that will build your wall. We supply and install across Karnataka.</p>
+    <h1>Precast RCC compound walls</h1>
+    <p class="lead">Made in our own factory in Bengaluru. Supplied and installed across Karnataka.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#visit-form"><svg><use href="#i-pin"/></svg>Book a Factory Visit</a>
-      <a class="btn btn-wa" href="#" data-wa="Hi Jatayu Precast, I need a compound wall for my land.&#10;Land size: ___ acres&#10;Location: ___" data-track="whatsapp"><svg><use href="#i-wa"/></svg>WhatsApp Us</a>
+      <a class="btn btn-primary" href="#visit-form"><svg><use href="#i-pin"/></svg>Book Factory Visit</a>
+      <a class="btn btn-wa" href="#" data-wa="Hi Jatayu Precast, I need a compound wall for my land.&#10;Land size: ___ acres&#10;Location: ___" data-track="whatsapp"><svg><use href="#i-wa"/></svg>WhatsApp</a>
       <a class="btn btn-ghost" href="tel:+919964126126" data-track="call"><svg><use href="#i-phone"/></svg>Call 99641 26126</a>
     </div>
-    <a class="brochure-link" id="brochure-hero" href="#" data-wa="Hi Jatayu Precast, please send your brochure and footing drawings.&#10;Name: ___&#10;Company / trust: ___&#10;Project location: ___&#10;Land size: ___ acres" data-track="brochure"><svg><use href="#i-wa"/></svg>Not ready to visit yet? Get our brochure &amp; footing drawings on WhatsApp</a>
+    <a class="brochure-link" id="brochure-hero" href="#" data-wa="Hi Jatayu Precast, please send your brochure.&#10;Name: ___&#10;Location: ___&#10;Land size: ___ acres" data-track="brochure"><svg><use href="#i-wa"/></svg>Brochure on WhatsApp</a>
     <div class="facts">
-      <div><b>2440 mm</b>single-panel height (8 ft)</div>
-      <div><b>~15 days</b>to install 800 running ft (≈ 244 m)</div>
-      <div><b>Supply + install</b>one company, start to finish</div>
+      <div><b>2440 mm</b>panel height (8 ft)</div>
+      <div><b>~15 days</b>for 800 running ft</div>
+      <div><b>Supply + install</b>by our own team</div>
       <a class="g-rate" href="https://search.google.com/local/reviews?placeid=ChIJaxfCeZQ5rjsRBBSaMV75e-4" target="_blank" rel="noopener"><b>4.8 <span class="stars" aria-hidden="true">★★★★★</span></b>36 Google reviews</a>
     </div>
   </div>
 </section>
 
-<div class="trust">
+<!-- RECENT PROJECTS -->
+<section class="projects" id="recent">
   <div class="wrap">
-    <a class="g-pill" href="https://search.google.com/local/reviews?placeid=ChIJaxfCeZQ5rjsRBBSaMV75e-4" target="_blank" rel="noopener"><span class="gG">G</span> <b>4.8</b> <span class="stars">★★★★★</span> 36 Google reviews</a>
-    <div><span>Trusted by</span> Govt. of Karnataka</div>
-    <div>Temple trusts</div>
-    <div>Factories &amp; industries</div>
-    <div>Large land owners</div>
-  </div>
-</div>
-
-<!-- PROOF: real project -->
-<section class="proof" id="proof">
-  <div class="wrap">
-    <div class="sec-head" style="margin-bottom:28px">
-      <div class="kicker">Real project</div>
-      <h2>Built for a temple trust in Mysuru</h2>
-      <p>Filmed with our own drone. Visit our factory in Bengaluru and we'll show you more.</p>
-    </div>
-    <div class="proof-feature">
-      <div class="pv"><span class="tag">Temple trust · Mysuru</span><video muted loop playsinline preload="none" poster="mysuru-wall-poster.webp" data-autoplay aria-label="Drone video of the precast compound wall along the road, temple trust project in Mysuru"><source src="mysuru-wall.mp4" type="video/mp4"></video></div>
-      <div class="pb">
-        <h3>A long precast boundary wall along the road</h3>
-        <p>Precast RCC compound wall around the temple trust's land in Mysuru, supplied and installed by our own team.</p>
-        <div class="proof-cta">
-          <a class="btn btn-wa" href="#" data-wa="Hi Jatayu Precast, please send your brochure and footing drawings.&#10;Name: ___&#10;Company / trust: ___&#10;Project location: ___&#10;Land size: ___ acres" data-track="brochure"><svg><use href="#i-wa"/></svg>Get brochure &amp; footing drawings</a>
-          <a class="btn btn-navy" href="#visit-form"><svg><use href="#i-pin"/></svg>Book a Factory Visit</a>
-        </div>
-        <small>Engineers, contractors and trusts: we send our brochure and standard footing drawings on WhatsApp, so you can plan before you visit.</small>
-      </div>
+    <h2>Recent projects</h2>
+    <div class="proj-grid">
+      <figure class="proj"><video muted loop playsinline preload="none" poster="logo-wall-poster.webp" data-autoplay aria-label="Stone-finish Jatayu precast wall with the Jatayu logo on each panel, Government of Karnataka project in Bengaluru"><source src="logo-wall.mp4" type="video/mp4"></video><figcaption><b>Government of Karnataka project</b><span>Bengaluru</span></figcaption></figure>
+      <figure class="proj"><video muted loop playsinline preload="none" poster="mysuru-arch-poster.webp" data-autoplay aria-label="Precast compound wall for a temple trust in Mysuru, with the temple arch and hills behind"><source src="mysuru-arch.mp4" type="video/mp4"></video><figcaption><b>Temple trust project</b><span>Mysuru</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -426,12 +443,11 @@ img[loading=lazy]{background:#e7eaef}
     <div>
       <div class="kicker">See it before you buy</div>
       <h2>Come to our factory. Touch the wall. Then decide.</h2>
-      <p style="color:var(--muted);margin-top:14px;font-size:18px">A compound wall for a few acres is a big decision. That's why we invite every customer to visit our factory first, with no obligation.</p>
       <ul class="visit-list">
-        <li><span class="tick">✓</span><div><b>See real slabs and columns in stock</b>, not brochure photos. Check the thickness, finish and strength yourself.</div></li>
-        <li><span class="tick">✓</span><div><b>Compare finishes side by side:</b> plain, stone texture, or your own logo cast into the panel.</div></li>
-        <li><span class="tick">✓</span><div><b>Meet our engineers</b> and discuss your land, soil and timeline.</div></li>
-        <li><span class="tick">✓</span><div><b>Go home with a free quotation</b> for your site.</div></li>
+        <li><span class="tick">✓</span><div><b>See slabs and columns in stock</b></div></li>
+        <li><span class="tick">✓</span><div><b>Compare plain, stone and logo finishes</b></div></li>
+        <li><span class="tick">✓</span><div><b>Meet our engineers</b></div></li>
+        <li><span class="tick">✓</span><div><b>Get a free quotation</b></div></li>
       </ul>
       <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn btn-primary" href="#visit-form">Book a Factory Visit</a>
@@ -452,8 +468,7 @@ img[loading=lazy]{background:#e7eaef}
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker">The product</div>
-      <h2>One solid 2440 mm (8 ft) slab. One monolithic column. No brick, no joints in between.</h2>
-      <p>Each bay is a single factory-cast RCC slab slotted into precast columns that are cast together with their own footing, so the wall goes up fast and stays straight.</p>
+      <h2>One solid slab. One monolithic column. No joints.</h2>
     </div>
     <div class="prod-grid">
       <figure class="drawing">
@@ -473,12 +488,12 @@ img[loading=lazy]{background:#e7eaef}
 
     <div class="finish-head">
       <h3>Choose your finish</h3>
-      <p>All three are available on the same slab size. See every finish side by side at our factory.</p>
+      <p>All three come in the same slab size.</p>
     </div>
     <div class="finish-grid">
       <figure class="finish"><img decoding="async" style="object-position:50% 20%" src="plain-finish.webp" alt="Plain smooth finish precast compound wall" loading="lazy"><figcaption><b>Plain smooth</b><span>Clean, smooth concrete face. Can be painted in any colour.</span></figcaption></figure>
       <figure class="finish"><img decoding="async" src="stone-finish.webp" alt="Stone texture finish precast compound wall panels" loading="lazy"><figcaption><b>Stone texture</b><span>Cast-in stone pattern framed by a smooth border.</span></figcaption></figure>
-      <figure class="finish"><span class="logo-tag">Custom logo</span><video muted loop playsinline preload="none" poster="logo-wall-poster.webp" data-autoplay aria-label="Stone-texture precast panels with the Jatayu Precast logo cast into each panel"><source src="logo-wall.mp4" type="video/mp4"></video><figcaption><b>Custom logo</b><span>Your company, trust or project logo cast into every panel.</span></figcaption></figure>
+      <figure class="finish"><img decoding="async" src="custom-logo.webp" alt="Precast slabs in brick-stone and plain finish, with the Jatayu Precast logo on the plain slab" loading="lazy"><figcaption><b>Custom logo</b><span>Your company, trust or project logo cast into every panel.</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -486,9 +501,10 @@ img[loading=lazy]{background:#e7eaef}
 <!-- COMPARE -->
 <section>
   <div class="wrap">
+    <div class="compare-one" id="vs-brick">
     <div class="sec-head">
       <div class="kicker">Why precast</div>
-      <h2>Jatayu precast wall vs. a site-built brick wall</h2>
+      <h2>Precast wall vs. brick wall</h2>
     </div>
     <div style="overflow-x:auto">
     <table class="compare">
@@ -504,10 +520,11 @@ img[loading=lazy]{background:#e7eaef}
     </table>
     </div>
 
-    <div class="sec-head" id="vs-fencing" style="margin:56px 0 28px">
+    </div>
+    <div class="compare-one" id="vs-fence">
+    <div class="sec-head" id="vs-fencing">
       <div class="kicker">For farm land</div>
-      <h2>Jatayu precast wall vs. wire fencing</h2>
-      <p>Most farm land owners first think of chain-link or barbed wire. Here is how a precast wall compares.</p>
+      <h2>Precast wall vs. wire fencing</h2>
     </div>
     <div style="overflow-x:auto">
     <table class="compare">
@@ -521,6 +538,7 @@ img[loading=lazy]{background:#e7eaef}
         <tr><td>Investment</td><td>A one-time, permanent boundary. Ask for a free quote.</td><td>Cheaper at the start, then repairs and replacement</td></tr>
       </tbody>
     </table>
+    </div>
     </div>
   </div>
 </section>
@@ -542,7 +560,7 @@ img[loading=lazy]{background:#e7eaef}
       <div><i>📐</i>Layouts &amp; land development</div>
       <div><i>🏗️</i>Builders &amp; developers</div>
     </div>
-    <p class="note">Minimum project: 1 acre (about 800 running feet). We serve all of Karnataka, with priority to sites within about 150 km of Bengaluru.</p>
+    <p class="note">Minimum 1 acre (about 800 running feet). All of Karnataka, mainly within 150 km of Bengaluru.</p>
   </div>
 </section>
 
@@ -552,27 +570,23 @@ img[loading=lazy]{background:#e7eaef}
     <div class="sec-head">
       <div class="kicker" style="color:#ffb46b">Our work</div>
       <h2 style="color:#fff">Walls we've built</h2>
-      <p style="color:#c9d3ec">Temple trusts and many factories and industries. Tap any photo to view it large.</p>
+      <p style="color:#c9d3ec">Government of Karnataka, temple trusts, factories and industries. Tap a photo to see it large.</p>
     </div>
     <div class="gallery" id="gallery">
       <figure class="g-a"><img decoding="async" src="wall-stone-road.webp" alt="Stone-finish precast compound wall along a road" loading="lazy"><figcaption>Stone finish</figcaption></figure>
-      <figure class="g-b"><img decoding="async" src="mysuru-aerial.webp" alt="Aerial view of a completed precast boundary for a temple trust, Mysuru" loading="lazy"><figcaption>Temple trust, Mysuru · aerial</figcaption></figure>
+      <figure class="g-b"><img decoding="async" src="mysuru-aerial.webp" alt="Aerial view of a completed precast boundary for a temple trust, Mysuru" loading="lazy"><figcaption>Temple trust, Mysuru (aerial)</figcaption></figure>
       <figure class="g-c"><img decoding="async" src="mysuru-road.webp" alt="Plain precast compound wall along a road, temple trust project, Mysuru" loading="lazy"><figcaption>Temple trust, Mysuru</figcaption></figure>
-      <figure class="g-c"><img decoding="async" src="mysuru-hill.webp" alt="Precast compound wall with hills behind, temple trust project, Mysuru" loading="lazy"><figcaption>Temple trust, Mysuru</figcaption></figure>
       <figure class="g-c"><img decoding="async" src="columns-installed.webp" alt="Precast columns installed in a line before slabs are fixed" loading="lazy"><figcaption>Columns being installed</figcaption></figure>
-      <figure class="g-d"><img decoding="async" src="aerial-1.webp" alt="Aerial view of a completed boundary wall" loading="lazy"><figcaption>Aerial view · completed boundary</figcaption></figure>
-      <figure class="g-d"><img decoding="async" src="aerial-2.webp" alt="Aerial view of a large boundary wall on hilly land" loading="lazy"><figcaption>Large boundary on hilly land</figcaption></figure>
       <figure class="g-c"><img decoding="async" src="wall-corner.webp" alt="Corner of a completed precast compound wall" loading="lazy"><figcaption>Completed corner</figcaption></figure>
-      <figure class="g-c"><img decoding="async" src="mysuru-corner.webp" alt="Long run of precast compound wall, temple trust project, Mysuru" loading="lazy"><figcaption>Temple trust, Mysuru</figcaption></figure>
+      <figure class="g-d"><img decoding="async" src="aerial-1.webp" alt="Aerial view of a completed boundary wall" loading="lazy"><figcaption>Completed boundary from above</figcaption></figure>
+      <figure class="g-d"><img decoding="async" src="aerial-2.webp" alt="Aerial view of a large boundary wall on hilly land" loading="lazy"><figcaption>Large boundary on hilly land</figcaption></figure>
+      <figure class="g-c"><img decoding="async" src="mysuru-hill.webp" alt="Precast compound wall with hills behind, temple trust project, Mysuru" loading="lazy"><figcaption>Temple trust, Mysuru</figcaption></figure>
       <figure class="g-c"><img decoding="async" src="wall-gate.webp" alt="Plain precast compound wall with gate opening along a street" loading="lazy"><figcaption>Plain finish with gate</figcaption></figure>
-      <figure class="g-e"><img decoding="async" src="govt-wall-poster.webp" alt="Stone-texture precast compound wall panels along a paved path" loading="lazy"><figcaption>Stone-texture finish</figcaption></figure>
-      <figure class="g-e"><img decoding="async" src="wall-stone-long.webp" alt="Long stone-finish precast compound wall" loading="lazy"><figcaption>Stone finish</figcaption></figure>
-      <figure class="g-e"><img decoding="async" src="stone-wall-hero.webp" alt="Stone-finish Jatayu precast compound wall" loading="lazy"><figcaption>Stone-finish precast compound wall</figcaption></figure>
-      <figure class="g-e"><video muted loop playsinline preload="none" poster="plain-wall-poster.webp" data-autoplay><source src="plain-wall.mp4" type="video/mp4"></video><figcaption>Plain-finish boundary wall · drone view</figcaption></figure>
-      <figure class="g-e"><img decoding="async" src="logo-finish.webp" alt="Stone-finish precast slabs with the Jatayu Precast logo in the centre of each slab" loading="lazy"><figcaption>Custom logo finish</figcaption></figure>
-      <figure class="g-e"><video muted loop playsinline preload="none" poster="hero-poster.webp" data-autoplay><source src="my-road-loop.mp4" type="video/mp4"></video><figcaption>Temple trust, Mysuru · plain finish</figcaption></figure>
+      <figure class="g-c"><img decoding="async" src="logo-finish.webp" alt="Stone-finish precast slabs with the Jatayu Precast logo in the centre of each slab" loading="lazy"><figcaption>Custom logo finish</figcaption></figure>
+      <figure class="g-e"><img decoding="async" src="govt-wall-poster.webp" alt="Stone-finish precast compound wall at a Government of Karnataka project in Bengaluru" loading="lazy"><figcaption>Government of Karnataka project, Bengaluru</figcaption></figure>
+      <figure class="g-e"><video muted loop playsinline preload="none" poster="plain-wall-poster.webp" data-autoplay><source src="plain-wall.mp4" type="video/mp4"></video><figcaption>Plain-finish wall from above</figcaption></figure>
     </div>
-    <div style="text-align:center;margin-top:34px"><a class="btn btn-primary" href="#visit-form">See it in person – book a factory visit</a></div>
+    <div style="text-align:center;margin-top:34px"><a class="btn btn-primary" href="#visit-form">Book a factory visit</a></div>
   </div>
 </section>
 
@@ -620,13 +634,13 @@ img[loading=lazy]{background:#e7eaef}
       <div class="sec-head" style="margin-bottom:0">
         <div class="kicker" style="color:#ffb46b">Book your visit</div>
         <h2>Book a factory visit or get a free quotation</h2>
-        <p>Fill in the form and we'll confirm your visit on WhatsApp. Prefer to talk? Call or message us directly.</p>
-        <p style="background:rgba(255,180,107,.15);border-left:4px solid #ffb46b;padding:10px 14px;border-radius:6px;margin-top:12px"><b>Minimum order: 1 acre (about 800 running feet).</b> We don't take house plots or small residential sites.</p>
+        <p>We'll confirm your visit on WhatsApp.</p>
+        <p style="background:rgba(255,180,107,.15);border-left:4px solid #ffb46b;padding:10px 14px;border-radius:6px;margin-top:12px"><b>Minimum order 1 acre (about 800 running feet).</b> No house plots or small sites.</p>
       </div>
       <div class="direct">
         <a href="tel:+919964126126" data-track="call"><svg width="26" height="26"><use href="#i-phone"/></svg><div><small>Call us · Mon–Sat 8am–7pm</small><b>+91 99641 26126</b></div></a>
         <a href="#" data-wa="Hi Jatayu Precast, I need a compound wall for my land.&#10;Land size: ___ acres&#10;Location: ___" data-track="whatsapp"><svg width="26" height="26" style="color:#4ade80"><use href="#i-wa"/></svg><div><small>WhatsApp</small><b>+91 99641 26126</b></div></a>
-        <a href="#" data-wa="Hi Jatayu Precast, please send your brochure and footing drawings.&#10;Name: ___&#10;Company / trust: ___&#10;Project location: ___&#10;Land size: ___ acres" data-track="brochure"><svg width="26" height="26" style="color:#4ade80"><use href="#i-wa"/></svg><div><small>Brochure &amp; footing drawings</small><b>Get them on WhatsApp</b></div></a>
+        <a href="#" data-wa="Hi Jatayu Precast, please send your brochure.&#10;Name: ___&#10;Location: ___&#10;Land size: ___ acres" data-track="brochure"><svg width="26" height="26" style="color:#4ade80"><use href="#i-wa"/></svg><div><small>Brochure</small><b>Get it on WhatsApp</b></div></a>
       </div>
     </div>
     <form id="leadForm" novalidate>
@@ -663,7 +677,7 @@ img[loading=lazy]{background:#e7eaef}
       <div class="ctas">
         <a class="btn btn-primary" href="tel:+919964126126" data-track="call"><svg><use href="#i-phone"/></svg>ಕರೆ ಮಾಡಿ</a>
         <a class="btn btn-wa" href="#" data-wa="ನಮಸ್ಕಾರ, ನನ್ನ ಜಮೀನಿಗೆ ಕಾಂಪೌಂಡ್ ಗೋಡೆ ಬೇಕು.&#10;ಜಮೀನಿನ ಅಳತೆ: ___ ಎಕರೆ&#10;ಸ್ಥಳ: ___" data-track="whatsapp"><svg><use href="#i-wa"/></svg>ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ</a>
-        <a class="btn btn-navy" href="#" data-wa="ನಮಸ್ಕಾರ, ದಯವಿಟ್ಟು ನಿಮ್ಮ ಬ್ರೋಷರ್ ಮತ್ತು ಫೂಟಿಂಗ್ ಡ್ರಾಯಿಂಗ್ಸ್ ಕಳುಹಿಸಿ.&#10;ಹೆಸರು: ___&#10;ಸ್ಥಳ: ___&#10;ಜಮೀನಿನ ಅಳತೆ: ___ ಎಕರೆ" data-track="brochure"><svg><use href="#i-wa"/></svg>ಬ್ರೋಷರ್ ಮತ್ತು ಡ್ರಾಯಿಂಗ್ಸ್ ಪಡೆಯಿರಿ</a>
+        <a class="btn btn-navy" href="#" data-wa="ನಮಸ್ಕಾರ, ದಯವಿಟ್ಟು ನಿಮ್ಮ ಬ್ರೋಷರ್ ಕಳುಹಿಸಿ.&#10;ಹೆಸರು: ___&#10;ಸ್ಥಳ: ___&#10;ಜಮೀನಿನ ಅಳತೆ: ___ ಎಕರೆ" data-track="brochure"><svg><use href="#i-wa"/></svg>ಬ್ರೋಷರ್ ಪಡೆಯಿರಿ</a>
       </div>
     </div>
   </div>
@@ -740,16 +754,19 @@ img[loading=lazy]{background:#e7eaef}
   var seg = (location.search.match(/[?&]seg=([a-z]+)/) || [,''])[1];
   var QY = 'Yes, 1 acre or more';
   var SEG = {
-    farm: {eb:'For farm land of 1 acre & above', h1:'Precast compound wall for your farm land', lead:'A permanent RCC wall instead of wire fencing, made in our own factory in Bengaluru. Visit the factory, see the slabs in stock and get a free quotation. We supply and install across Karnataka.', type:'Farmland'},
-    fencing: {eb:'For land of 1 acre & above', h1:'Replace wire fencing with a permanent RCC wall', lead:'Wire can be cut and poles can be moved. A precast RCC wall holds your boundary for good. Visit our factory in Bengaluru and get a free quotation for your land.', type:'Farmland'},
-    factory: {eb:'For factories, warehouses & industrial land', h1:'Precast compound wall for factories and warehouses', lead:'A strong RCC boundary for industrial sites, installed by our own crane team. Visit our factory in Bengaluru, see the wall in stock and get a free quotation.', type:'Factory / industrial'},
-    temple: {eb:'For temple trusts & religious institutions', h1:'Precast compound wall for temple land', lead:'We built the boundary wall for a temple trust in Mysuru. Strong RCC panels made in our own factory in Bengaluru, installed by our own crane team. Get our brochure to share with your trustees, or visit the factory.', type:'Temple / trust', brochure:true,
+    farm: {eb:'For farm land of 1 acre & above', h1:'Precast compound wall for your farm land', lead:'A permanent RCC wall instead of wire fencing. Made in our own factory in Bengaluru.', type:'Farmland'},
+    fencing: {eb:'For land of 1 acre & above', h1:'Replace wire fencing with a permanent RCC wall', lead:'Wire can be cut. A precast RCC wall holds your boundary for good.', type:'Farmland'},
+    factory: {eb:'For factories, warehouses & industrial land', h1:'Precast compound wall for factories and warehouses', lead:'A strong RCC boundary for industrial sites, installed by our own crane team.', type:'Factory / industrial'},
+    layout: {eb:'For layouts & land developments', h1:'Precast compound wall for layouts', lead:'Fast RCC boundary walls for plotted layouts and farmland projects.', type:'Layout / land development'},
+    temple: {eb:'For temple trusts', h1:'Precast compound wall for temple land', lead:'We built the boundary wall for a temple trust in Mysuru. Made in our own factory in Bengaluru.', type:'Temple / trust', brochure:true,
       wa:'Hi Jatayu Precast, we need a compound wall for our temple land.\nLand size: ___ acres\nLocation: ___'},
-    contractor: {eb:'For government contractors & PWD works', h1:'Precast compound wall supplier for government works', lead:'Precast compound walls for government and institutional works, made in our own factory in Bengaluru. Get our brochure and standard footing drawings for your estimate, or visit our factory to see the wall in stock.', type:'Government project', brochure:true,
+    contractor: {eb:'For government contractors & PWD works', h1:'Precast compound wall supplier for government works', lead:'We built a compound wall for a Government of Karnataka project in Bengaluru.', type:'Government project', brochure:true,
       wa:'Hi Jatayu Precast, I need a precast compound wall for a government project.\nWall length: ___ running ft\nLocation: ___',
-      q:{h:'Is the wall 800 running feet or longer?', p:'We supply and install compound walls of 800 running feet (about 1 acre of land) and above.', kn:'800 ರನ್ನಿಂಗ್ ಅಡಿ ಮತ್ತು ಅದಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಕೆಲಸಕ್ಕೆ ಮಾತ್ರ.', yes:'Yes, 800 ft or more', no:'No, it is a smaller job', msg:'Sorry, we only take up compound walls of 800 running feet and above. Thank you for thinking of Jatayu Precast.'}},
-    layout: {eb:'For layouts & land developments', h1:'Precast compound wall for layouts and land developments', lead:'Fast RCC boundary walls for plotted layouts and farmland projects, up to 2–3 acres from stock. Visit our factory in Bengaluru and get a free quotation.', type:'Layout / land development'}
+      q:{h:'Is the wall 800 running feet or longer?', p:'We supply and install compound walls of 800 running feet (about 1 acre of land) and above.', kn:'800 ರನ್ನಿಂಗ್ ಅಡಿ ಮತ್ತು ಅದಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಕೆಲಸಕ್ಕೆ ಮಾತ್ರ.', yes:'Yes, 800 ft or more', no:'No, it is a smaller job', msg:'Sorry, we only take up compound walls of 800 running feet and above. Thank you for thinking of Jatayu Precast.'}}
   };
+  // One comparison table: wire fencing for farm ads, brick for everyone else
+  var fenceFirst = (seg === 'farm' || seg === 'fencing');
+  document.getElementById(fenceFirst ? 'vs-brick' : 'vs-fence').hidden = true;
   if (SEG[seg]) {
     var S = SEG[seg];
     document.querySelector('.hero .eyebrow').textContent = S.eb;
@@ -757,7 +774,7 @@ img[loading=lazy]{background:#e7eaef}
     document.querySelector('.hero p.lead').textContent = S.lead;
     var tsel = document.querySelector('#leadForm select[name="type"]');
     for (var ti = 0; ti < tsel.options.length; ti++) { if (tsel.options[ti].text === S.type) tsel.selectedIndex = ti; }
-    if (S.brochure) { var bl = document.getElementById('brochure-hero'); bl.className = 'btn btn-wa brochure-link'; bl.lastChild.textContent = 'Get brochure & footing drawings'; }
+    if (S.brochure) { var bl = document.getElementById('brochure-hero'); bl.className = 'btn btn-wa brochure-link'; bl.lastChild.textContent = 'Get brochure on WhatsApp'; }
     if (S.wa) {
       document.querySelectorAll('[data-track="whatsapp"][data-wa^="Hi Jatayu"]').forEach(function(a){ a.setAttribute('href', waUrl(S.wa)); });
     }
